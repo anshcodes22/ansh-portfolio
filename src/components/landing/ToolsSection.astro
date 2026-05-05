@@ -1,70 +1,90 @@
 ---
+import { Icon } from "astro-icon/components";
+
 export interface Props {
     headingStyle: string;
 }
 
 const { headingStyle } = Astro.props;
 
-const tools = [
+const categories = [
     {
-        name: "VS Code",
-        description: "My primary code editor for web development projects.",
-        url: "https://code.visualstudio.com",
-        icon: "devicon:vscode",
+        name: "Languages",
+        tools: [
+            { name: "Go", icon: "devicon:go" },
+            { name: "TypeScript", icon: "devicon:typescript" },
+            { name: "JavaScript", icon: "devicon:javascript" },
+            { name: "C++", icon: "devicon:cplusplus" },
+            { name: "Python", icon: "devicon:python" },
+        ]
     },
     {
-        name: "Figma",
-        description: "Design tool I use for wireframing and UI prototyping.",
-        url: "https://figma.com",
-        icon: "devicon:figma",
+        name: "Frameworks",
+        tools: [
+            { name: "Spring Boot", icon: "devicon:spring" },
+            { name: "Node.js", icon: "devicon:nodejs" },
+            { name: "Express.js", icon: "devicon:express" },
+            { name: "React.js", icon: "devicon:react" },
+            { name: "Next.js", icon: "devicon:nextjs" },
+            { name: "Vue.js", icon: "devicon:vuejs" },
+            { name: "Tailwind CSS", icon: "devicon:tailwindcss" },
+        ]
     },
     {
-        name: "GitHub",
-        description: "Where all my projects live and version control happens.",
-        url: "https://github.com",
-        icon: "devicon:github",
+        name: "Databases",
+        tools: [
+            { name: "MySQL", icon: "devicon:mysql" },
+            { name: "PostgreSQL", icon: "devicon:postgresql" },
+            { name: "MongoDB", icon: "devicon:mongodb" },
+            { name: "Redis", icon: "devicon:redis" },
+        ]
     },
     {
-        name: "Vercel",
-        description: "Deployment platform for most of my web applications.",
-        url: "https://vercel.com",
-        icon: "devicon:vercel",
-    },
-    {
-        name: "Docker",
-        description: "Containerization for consistent development environments.",
-        url: "https://docker.com",
-        icon: "devicon:docker",
-    },
-    {
-        name: "Linux",
-        description: "My daily driver OS for development.",
-        url: "https://kernel.org",
-        icon: "devicon:linux",
-    },
+        name: "Cloud & Tools",
+        tools: [
+            { name: "AWS", image: "/icons/aws.svg" },
+            { name: "Git", icon: "devicon:git" },
+            { name: "GitHub", icon: "devicon:github" },
+            { name: "Docker", icon: "devicon:docker" },
+            { name: "Vercel", image: "/icons/vercel.svg" },
+            { name: "Upstash", image: "/icons/upstash.svg"}
+        ]
+    }
 ];
 ---
 
-<section id="tools" class="mx-auto my-8 max-w-screen-md p-8 text-lg">
-    <h1 class={headingStyle}>export default Tools...</h1>
-    <p class="mb-6 text-stone-500">
+<section id="tools" class="mx-auto my-8 max-w-screen-lg p-8 text-lg">
+    <h1 class={headingStyle}>Tools & Technologies</h1>
+    <p class="mb-8 text-stone-500">
         A selection of tools and technologies I use regularly in my workflow.
     </p>
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         {
-            tools.map((tool) => (
-                <a
-                    href={tool.url}
-                    target="_blank"
-                    class="border-secondary/30 bg-background hover:border-accent group flex flex-row items-start gap-4 rounded-xl border p-4 shadow-sm transition-all hover:shadow-md"
-                >
-                    <div class="flex-auto">
-                        <p class="group-hover:text-accent font-bold transition-colors">
-                            {tool.name}
-                        </p>
-                        <p class="text-sm text-stone-500">{tool.description}</p>
+            categories.map((category) => (
+                <div class="rounded-2xl border border-secondary/30 bg-background p-6 shadow-sm transition-shadow duration-300 hover:shadow-md">
+                    <h2 class="mb-6 text-center text-xl font-bold group-hover:text-accent transition-colors">
+                        {category.name}
+                    </h2>
+                    <div class="flex flex-row flex-wrap justify-center gap-6">
+                        {
+                            category.tools.map((tool) => (
+                                <div 
+                                    class="flex justify-center"
+                                    title={tool.name}
+                                >
+                                    <div class="transition-transform duration-300 hover:scale-125 cursor-pointer">
+                                        {tool.icon ? (
+                                            <Icon name={tool.icon} class="h-10 w-10" />
+                                        ) : tool.image ? (
+                                            <img src={tool.image} alt={tool.name} class="h-10 w-10 object-contain" loading="lazy" />
+                                        ) : null}
+                                    </div>
+                                </div>
+                            ))
+                        }
                     </div>
-                </a>
+                </div>
             ))
         }
     </div>
