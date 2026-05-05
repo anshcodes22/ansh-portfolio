@@ -37,6 +37,7 @@ const lastDay = contributionInfo.weeks.at(-1)?.findLast((day: any) => day !== nu
     id="github-calendar"
     class="block bg-transparent py-2"
     data-start-date={firstDay?.date.getTime()}
+    data-last-date={lastDay?.date.getTime()}
     style="display:block;"
     title={`Last updated: ${githubStats?.data.lastUpdated ? new Date(githubStats.data.lastUpdated).toLocaleString() : 'Never'}`}
 >
@@ -103,8 +104,8 @@ const lastDay = contributionInfo.weeks.at(-1)?.findLast((day: any) => day !== nu
                 "div[data-c]",
             ) as NodeListOf<HTMLDivElement>;
             let startDateStr = this.dataset.startDate;
-            if (startDateStr === undefined) {
-                throw new Error("github-calendar start-date is undefined");
+            if (!startDateStr) {
+                return;
             }
             const startDate = new Date(parseInt(startDateStr));
             const currentDate = startDate;
@@ -113,6 +114,44 @@ const lastDay = contributionInfo.weeks.at(-1)?.findLast((day: any) => day !== nu
                 const commits = tile.dataset.c ?? "??";
                 tile.title = `${commits} commit${commits === "1" ? "" : "s"} on ${formatter.format(currentDate)}`;
                 currentDate.setTime(currentDate.getTime() + DAY_AS_MS);
+            }
+
+            // Pad the chart with empty squares up to today's date
+            const lastDateStr = this.dataset.lastDate;
+            if (lastDateStr) {
+                const lastDate = new Date(parseInt(lastDateStr));
+                const padDate = new Date(lastDate);
+                padDate.setUTCDate(padDate.getUTCDate() + 1);
+                
+                const now = new Date();
+                const todayUTC = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+                
+                const columnParent = this.querySelector(".gh-column-parent");
+                if (columnParent) {
+                    while (padDate.getTime() <= todayUTC.getTime()) {
+                        let lastCol = columnParent.lastElementChild;
+                        let emptyTile = lastCol?.querySelector(".empty-tile");
+                        
+                        if (!emptyTile) {
+                            const newCol = document.createElement("div");
+                            for (let i = 0; i < 7; i++) {
+                                const tile = document.createElement("div");
+                                tile.className = "empty-tile size-6";
+                                newCol.appendChild(tile);
+                            }
+                            columnParent.appendChild(newCol);
+                            emptyTile = newCol.firstElementChild;
+                        }
+                        
+                        if (emptyTile) {
+                            emptyTile.className = "c0";
+                            emptyTile.dataset.c = "0";
+                            emptyTile.title = `0 commits on ${formatter.format(padDate)}`;
+                        }
+                        
+                        padDate.setUTCDate(padDate.getUTCDate() + 1);
+                    }
+                }
             }
         }
     }
