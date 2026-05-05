@@ -152,17 +152,18 @@ export const collections = {
                     const currentYear = new Date().getUTCFullYear();
                     const startYear = 2020;
 
-                    const promises = [];
+                    const yearsData = [];
                     for (let year = startYear; year <= currentYear; year++) {
                         const from = new Date(Date.UTC(year, 0, 1));
                         const to =
                             year === currentYear
                                 ? new Date()
                                 : new Date(Date.UTC(year, 11, 31, 23, 59, 59));
-                        promises.push(fetchYearContributions(username, from, to));
+                        
+                        // Fetch sequentially to avoid GitHub GraphQL 504 Gateway Timeout
+                        const data = await fetchYearContributions(username, from, to);
+                        yearsData.push(data);
                     }
-
-                    const yearsData = await Promise.all(promises);
 
                     let total = 0;
                     let allWeeks: any[] = [];
