@@ -9,7 +9,7 @@ image:
 githubId: anshcodes22/Roomify
 links:
     - name: Website
-      url: https://roomify.anshcodes.com
+      url: https://roomify-beryl.vercel.app/
       icon: fa7-solid:link
 devicons:
     - react
