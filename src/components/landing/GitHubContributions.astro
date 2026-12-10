@@ -130,8 +130,10 @@ const lastDay = contributionInfo.weeks.at(-1)?.findLast((day: any) => day !== nu
                 if (columnParent) {
                     while (padDate.getTime() <= todayUTC.getTime()) {
                         let lastCol = columnParent.lastElementChild;
-                        let emptyTile = lastCol?.querySelector(".empty-tile");
-                        
+                        let emptyTile = lastCol?.querySelector(
+                            ".empty-tile",
+                        ) as HTMLElement | null;
+
                         if (!emptyTile) {
                             const newCol = document.createElement("div");
                             for (let i = 0; i < 7; i++) {
@@ -140,15 +142,16 @@ const lastDay = contributionInfo.weeks.at(-1)?.findLast((day: any) => day !== nu
                                 newCol.appendChild(tile);
                             }
                             columnParent.appendChild(newCol);
-                            emptyTile = newCol.firstElementChild;
+                            emptyTile =
+                                newCol.firstElementChild as HTMLElement | null;
                         }
-                        
+
                         if (emptyTile) {
                             emptyTile.className = "c0";
                             emptyTile.dataset.c = "0";
                             emptyTile.title = `0 commits on ${formatter.format(padDate)}`;
                         }
-                        
+
                         padDate.setUTCDate(padDate.getUTCDate() + 1);
                     }
                 }

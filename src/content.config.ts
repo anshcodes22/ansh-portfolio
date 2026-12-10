@@ -54,6 +54,12 @@ async function fetchYearContributions(
     }
 
     const data = await response.json();
+    if (data?.errors?.length) {
+        throw new Error(
+            `GitHub GraphQL errors: ${JSON.stringify(data.errors)}`,
+        );
+    }
+
     const calendar =
         data?.data?.user?.contributionsCollection?.contributionCalendar;
 
@@ -208,6 +214,7 @@ export const collections = {
                         }
                     }
 
+                    store.clear();
                     store.set({
                         id: "stats",
                         data: {
